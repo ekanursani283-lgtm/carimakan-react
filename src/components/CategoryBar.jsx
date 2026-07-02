@@ -1,20 +1,10 @@
+import { CATEGORY_LIST } from '../api/foodApi';
+
 /**
  * CategoryBar — scrollable kategori bergaya ShopeeFood.
  * Setiap kategori ditampilkan sebagai ikon emoji + label.
+ * Daftar kategori diambil dari foodApi.js agar selalu sinkron dengan kategori TheMealDB.
  */
-export const CATEGORY_LIST = [
-  { key: 'Semua',   label: 'Semua',    emoji: '🍽️' },
-  { key: 'Nasi',    label: 'Nasi',     emoji: '🍚' },
-  { key: 'Mie',     label: 'Mie',      emoji: '🍜' },
-  { key: 'Ayam',    label: 'Ayam',     emoji: '🍗' },
-  { key: 'Seafood', label: 'Seafood',  emoji: '🦐' },
-  { key: 'Bakso',   label: 'Bakso',    emoji: '🥣' },
-  { key: 'Soto',    label: 'Soto',     emoji: '🍲' },
-  { key: 'Minuman', label: 'Minuman',  emoji: '🧋' },
-  { key: 'Dessert', label: 'Dessert',  emoji: '🍮' },
-  { key: 'Pedas',   label: 'Pedas',    emoji: '🌶️' },
-];
-
 export default function CategoryBar({ active, onSelect }) {
   return (
     <div className="flex gap-3 overflow-x-auto no-scrollbar py-1">

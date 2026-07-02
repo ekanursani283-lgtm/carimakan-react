@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, UtensilsCrossed, MapPin, Search, ChevronDown, Bell, LogOut, User as UserIcon, Mail, Phone, X } from 'lucide-react';
+import { ShoppingCart, UtensilsCrossed, MapPin, Search, ChevronDown, Bell, LogOut, User as UserIcon, Mail, Phone, X, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -10,7 +10,7 @@ import { useAuth } from '../context/AuthContext';
  */
 export default function Header() {
   const { totalItems } = useCart();
-  const { user, logout } = useAuth();
+  const { user, logout, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -130,6 +130,18 @@ export default function Header() {
                             <UserIcon size={14} />
                             <span>Profil Saya</span>
                           </button>
+                          {isAdmin && (
+                            <button
+                              onClick={() => {
+                                setDropdownOpen(false);
+                                navigate('/admin');
+                              }}
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand-50 hover:text-brand-500 transition text-left"
+                            >
+                              <ShieldCheck size={14} />
+                              <span>Panel Admin</span>
+                            </button>
+                          )}
                           <button
                             onClick={() => {
                               setDropdownOpen(false);

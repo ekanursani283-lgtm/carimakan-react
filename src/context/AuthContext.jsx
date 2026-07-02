@@ -5,13 +5,27 @@ const AuthContext = createContext();
 const USERS_KEY = 'carimakan_registered_users';
 const SESSION_KEY = 'carimakan_logged_in_user';
 
+// Akun admin bawaan — selalu tersedia tanpa perlu mendaftar
+const DEFAULT_ADMIN = {
+  fullName: 'Admin CariMakan',
+  username: 'admin',
+  email: 'admin@carimakan.com',
+  phoneNumber: '-',
+  password: 'admin123',
+  avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=150&h=150&q=80',
+  role: 'admin',
+};
+
 export const AuthProvider = ({ children }) => {
   const [users, setUsers] = useState(() => {
     try {
       const saved = localStorage.getItem(USERS_KEY);
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      // Pastikan akun admin selalu ada di dalam daftar user
+      const hasAdmin = parsed.some((u) => u.username === 'admin');
+      return hasAdmin ? parsed : [...parsed, DEFAULT_ADMIN];
     } catch {
-      return [];
+      return [DEFAULT_ADMIN];
     }
   });
 
@@ -61,7 +75,8 @@ export const AuthProvider = ({ children }) => {
       email: formattedEmail,
       phoneNumber,
       password, // In a real app, hash this
-      avatar
+      avatar,
+      role: 'user',
     };
 
     setUsers((prev) => [...prev, newUser]);
@@ -97,8 +112,10 @@ export const AuthProvider = ({ children }) => {
     sessionStorage.removeItem(SESSION_KEY);
   };
 
+  const isAdmin = user?.role === 'admin';
+
   return (
-    <AuthContext.Provider value={{ user, users, register, login, logout }}>
+    <AuthContext.Provider value={{ user, users, register, login, logout, isAdmin }}>
       {children}
     </AuthContext.Provider>
   );

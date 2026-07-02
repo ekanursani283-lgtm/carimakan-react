@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, Truck, Tag, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { addOrder } from '../api/orderApi';
 
 const formatPrice = (p) =>
   new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(p);
@@ -11,6 +13,7 @@ const formatPrice = (p) =>
  */
 export default function Cart() {
   const { items, addToCart, decreaseQty, removeFromCart, clearCart, totalPrice, totalItems } = useCart();
+  const { user } = useAuth();
   const [checkedOut, setCheckedOut] = useState(false);
   const [promoCode, setPromoCode]   = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
@@ -20,6 +23,7 @@ export default function Cart() {
   const grandTotal = totalPrice - discount + ongkir;
 
   const handleCheckout = () => {
+    addOrder({ user, items, grandTotal });
     setCheckedOut(true);
     setTimeout(() => { clearCart(); setCheckedOut(false); }, 3000);
   };
